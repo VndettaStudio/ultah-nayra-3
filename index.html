@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Ulang Tahun ke-3 Nayra Sofia Mecca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="musik.mp3" loop></audio>
+  <button id="musicBtn" class="music-btn" onclick="toggleMusic()" title="Putar / Jeda Musik">🎵</button>
+
+  <div class="app-container">
+    <div id="cover">
+      <div class="cover-bottom-card">
+        <div class="guest-label">To :</div>
+        <div class="guest-display" id="guestDisplay">Keluarga & Sahabat Tersayang</div>
+        <button class="btn-open" onclick="openInvitation()">🎂 Buka Undangan</button>
+      </div>
+    </div>
+
+    <section class="hero-section">
+      <div class="hero-tag">👑 OUR LITTLE PRINCESS IS TURNING 3 👑</div>
+      <h1 class="child-nickname">Nay</h1>
+      <p class="child-fullname">Nayra Sofia Mecca</p>
+     <p class="greeting-text">
+  ✨ Halo teman-teman, Om dan Tante tersayang!
+  <br><br>
+  Tak terasa, putri kecil kami, Nayra, kini sudah berusia 3 tahun. 💗
+  <br><br>
+  Dengan penuh kebahagiaan, Nay mengundang teman-teman semua
+  untuk hadir dan merayakan hari spesialnya.
+  <br><br>
+  Yuk, datang dan bersenang-senang bersama!
+  Kita tiup lilin, menikmati kue ulang tahun, bermain,
+  dan menciptakan kenangan indah bersama. 🎂🎀
+  <br><br>
+  Kehadiran kalian akan menjadi kebahagiaan tersendiri bagi Nayra.
+</p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">✨ Counting Down to Nayra's Special Day ✨</h2>
+      <div class="countdown-grid">
+        <div class="time-box"><span class="time-number" id="days">00</span><span class="time-label">Hari</span></div>
+        <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-label">Jam</span></div>
+        <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-label">Menit</span></div>
+        <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-label">Detik</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🏰 Waktu & Tempat</h2>
+      <div class="event-item">
+        <div class="event-label">Hari & Tanggal</div>
+        <div class="event-value">Minggu, 21 Februari 2027</div>
+      </div>
+      <div class="event-item">
+        <div class="event-label">Pukul</div>
+        <div class="event-value">10.00 WIB s/d Selesai</div>
+      </div>
+      <div class="event-item">
+        <div class="event-label">Lokasi Acara</div>
+        <div class="event-value">Rumahku</div>
+      </div>
+    </section>
+
+    <section class="card">
+  <h2 class="section-title">💌 A Little Message for Nayra</h2>
+
+  <p class="section-description">
+    Kehadiran dan doa dari teman-teman semua akan menjadi
+    hadiah terindah untuk Nayra di hari istimewanya. 💗
+  </p>
+
+  <form id="rsvpForm" onsubmit="sendRSVP(event)">
+    <div class="form-group">
+      <label for="guestName">Nama Tamu</label>
+      <input type="text" id="guestName" class="form-control"
+        placeholder="Tuliskan nama kamu..." required />
+    </div>
+
+    <div class="form-group">
+      <label for="guestStatus">Konfirmasi Kehadiran</label>
+      <select id="guestStatus" class="form-control">
+        <option value="InsyaAllah Hadir">InsyaAllah Hadir 💗</option>
+        <option value="Masih Diusahakan">Masih Diusahakan 😊</option>
+        <option value="Maaf Belum Bisa Hadir">Maaf, Belum Bisa Hadir 🙏</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="guestMessage">Doa & Ucapan untuk Nayra</label>
+      <textarea id="guestMessage" class="form-control" rows="3"
+        placeholder="Tuliskan doa terbaik untuk Nayra..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">
+      💌 Kirim Konfirmasi via WhatsApp
+    </button>
+  </form>
+</section>
+
+      <div class="wish-list" id="wishList">
+        <div class="wish-item">
+          <div><span class="wish-name">Ayah & Mamah</span><span class="wish-status">❤️ With Love</span></div>
+          <p class="wish-msg">Happy 3rd Birthday, our little princess!
+      Selamat ulang tahun, Nayra Sofia Mecca.
+      Tiga tahun sudah kamu menjadi sumber kebahagiaan
+      dan warna terindah dalam hidup Ayah dan Mamah.
+      Tumbuhlah menjadi anak yang sehat, ceria, pintar,
+      penuh kasih sayang, dan selalu dalam lindungan Allah.
+      Semoga setiap langkah kecilmu dipenuhi kebahagiaan.
+      Ayah dan Mamah akan selalu menyayangimu. ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Terima kasih atas doa dan kehadirannya 💖</p>
+      <p><strong>Keluarga Nayra Sofia Mecca</strong></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

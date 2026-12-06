@@ -1,0 +1,319 @@
+@font-face {
+  font-family: 'FontNama';
+  src: url('font-nama.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'FontIsi';
+  src: url('font-isi.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'FontSambung';
+  src: url('font-sambung.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --bg-cream: #FFF8F5;
+  --pink-soft: #FDE2E4;
+  --pink-main: #F4978E;
+  --pink-dark: #D66868;
+  --brown-capy: #7F5539;
+  --brown-light: #B08968;
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'FontSambung', cursive;
+  background-color: #F8D7DA;
+  background-image: radial-gradient(#FFFFFF 2px, transparent 2px), radial-gradient(#F4978E 1.5px, #FCE4EC 1.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  color: var(--brown-capy);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  background-color: #FFF5F7;
+  background-image: radial-gradient(#FAD2D8 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  border-left: 6px solid #FFC2D1;
+  border-right: 6px solid #FFC2D1;
+  border-bottom: 10px solid #FFC2D1;
+  min-height: 100vh;
+  box-shadow: 0 15px 45px rgba(214, 104, 104, 0.25);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- SAMPUL DEPAN --- */
+#cover {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: #FFD6E0;
+  background-image: url('bg-cover.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 12px 16px 14px;
+  transition: transform 0.7s ease-in-out, opacity 0.6s ease;
+}
+
+#cover.hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-bottom-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 6px 14px 8px;
+  width: auto;
+  max-width: 195px;
+  box-shadow: 0 4px 12px rgba(214, 104, 104, 0.15);
+}
+
+.guest-label {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.7rem;
+  color: var(--brown-capy);
+  font-weight: 700;
+}
+
+.guest-display {
+  font-family: 'FontSambung', cursive;
+  font-size: 1.05rem;
+  color: var(--pink-dark);
+  line-height: 1.2;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.95);
+}
+
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.btn-open {
+  background: linear-gradient(135deg, #FF8FA3, #E56B6F);
+  color: var(--white);
+  border: 2px solid var(--white);
+  padding: 6px 15px;
+  border-radius: 50px;
+  font-family: 'FontSambung', cursive;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(229, 107, 111, 0.35);
+  animation: floatBtn 2.2s ease-in-out infinite;
+}
+
+/* --- TOMBOL MUSIK --- */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9EBB, #E56B6F);
+  color: var(--white);
+  border: 3px solid var(--white);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(214, 104, 104, 0.35);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- ISI DALAM UNDANGAN --- */
+.hero-section {
+  background-image: linear-gradient(to bottom, transparent 78%, #FFF5F7 100%), url('bg-isi.png');
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+  padding: 215px 44px 16px;
+  text-align: center;
+}
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--white);
+  color: var(--pink-dark);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: 30px;
+  border: 1.5px solid #F4978E;
+  margin-bottom: 12px;
+}
+
+.child-nickname {
+  font-family: 'FontSambung', cursive;
+  font-size: 2.9rem;
+  color: var(--pink-dark);
+  text-shadow: 2px 2px 0 #FFF;
+}
+
+.child-fullname {
+  font-family: 'FontSambung', cursive;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.greeting-text {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #6F4E37;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin: 8px 0;
+  backdrop-filter: blur(3px);
+}
+
+.greeting-text br + br {
+  display: none;
+}
+
+.card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF0F3 100%);
+  margin: 18px 28px;
+  padding: 22px 18px;
+  border-radius: 26px;
+  box-shadow: 0 10px 26px rgba(214, 104, 104, 0.14);
+  text-align: center;
+  border: 2.5px solid #FFB3C6;
+}
+
+.section-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--pink-dark);
+  margin-bottom: 14px;
+}
+
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.time-box {
+  background: linear-gradient(135deg, #FFE5EC 0%, #FFC2D1 100%);
+  border: 1.5px solid #FF8FA3;
+  border-radius: 16px;
+  padding: 12px 4px;
+  box-shadow: 0 4px 10px rgba(214, 104, 104, 0.12);
+}
+.time-number { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; color: #C9184A; display: block; }
+.time-label { font-size: 0.74rem; font-weight: 700; color: #800F2F; }
+
+.event-item {
+  background: linear-gradient(135deg, #FFE5EC 0%, #FFD6E0 100%);
+  border: 1.5px solid #FF8FA3;
+  padding: 13px 14px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.event-item:last-child { margin-bottom: 0; }
+.event-label { font-size: 0.75rem; text-transform: uppercase; color: #C9184A; font-weight: 700; margin-bottom: 3px; }
+.event-value { font-size: 1.05rem; font-weight: 700; color: #590D22; }
+
+.form-group { text-align: left; margin-bottom: 10px; }
+.form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+.form-control { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #F3D5D8; font-family: 'Quicksand', sans-serif; font-size: 0.9rem; background: var(--bg-cream); color: var(--brown-capy); }
+.btn-submit { width: 100%; background: linear-gradient(135deg, #25D366, #128C7E); color: var(--white); border: none; padding: 12px; border-radius: 14px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 6px; }
+
+.wish-list { margin-top: 16px; text-align: left; max-height: 200px; overflow-y: auto; }
+.wish-item { background: var(--bg-cream); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; border-left: 4px solid var(--pink-main); }
+.wish-name { font-weight: 700; font-size: 0.88rem; color: var(--pink-dark); }
+.wish-status { font-size: 0.72rem; background: var(--pink-soft); padding: 2px 8px; border-radius: 10px; margin-left: 6px; }
+.wish-msg { font-size: 0.85rem; margin-top: 4px; line-height: 1.4; }
+
+footer { text-align: center; padding: 16px 44px 70px; font-size: 0.85rem; color: var(--brown-capy); font-weight: 700; }
+.hero-section,
+.hero-tag,
+.child-fullname,
+.greeting-text,
+.card,
+.section-title,
+.time-number,
+.time-label,
+.event-label,
+.event-value,
+.form-group label,
+.form-control,
+.btn-submit,
+.wish-name,
+.wish-status,
+.wish-msg,
+footer {
+  font-family: 'FontIsi', sans-serif !important;
+}
+.child-nickname,
+.child-fullname {
+  font-family: 'FontNama', cursive !important;
+  font-style: normal !important;
+}
+.guest-label,
+.guest-display,
+.btn-open {
+  font-family: 'FontIsi', sans-serif !important;
+  font-style: normal !important;
+}
+/* Ukuran kotak sampul lebih ramping & pas */
+.cover-bottom-card {
+  padding: 5px 10px 6px !important;
+  max-width: 175px !important;
+}
+
+.guest-label {
+  font-size: 0.65rem !important;
+}
+
+.guest-display {
+  font-size: 0.88rem !important;
+  line-height: 1.15 !important;
+  margin-bottom: 4px !important;
+}
+
+.btn-open {
+  padding: 5px 14px !important;
+  font-size: 0.78rem !important;
+}
+
+/* Transisi buka undangan: tirai memudar lembut tanpa zoom */
+#cover {
+  transition: opacity 1s ease-in-out, transform 1s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+#cover.hidden {
+  transform: translateY(-28px) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
